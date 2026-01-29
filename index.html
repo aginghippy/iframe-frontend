@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Iframe Test - Parent Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      padding: 20px;
+      max-width: 1000px;
+      margin: auto;
+      background: #f0f0f0;
+    }
+    h1 {
+      color: #333;
+    }
+    .info {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 4px;
+    }
+    iframe {
+      width: 100%;
+      height: 600px;
+      border: 2px solid #333;
+      border-radius: 8px;
+      background: white;
+    }
+    .instructions {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e7f3ff;
+      border: 1px solid #2196F3;
+      border-radius: 4px;
+    }
+    .instructions h3 {
+      margin-top: 0;
+    }
+    .instructions ul {
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎤 Audio Avatar - Iframe Test</h1>
+  
+  <div class="info">
+    <strong>⚠️ Testing Mode:</strong> This page loads the audio client inside an iframe to test Safari/Chrome compatibility.
+  </div>
+
+  <!-- The iframe with proper permissions -->
+  <!-- <iframe 
+    id="audioFrame"
+    src="iframe-test.html"
+    allow="microphone; autoplay; camera"
+    sandbox="allow-scripts allow-same-origin allow-forms"
+    title="Audio Avatar Client"
+  ></iframe> -->
+  <iframe 
+    id="audioFrame"
+    src="iframe-test.html"
+    allow="microphone; autoplay; camera"
+    title="Audio Avatar Client"
+  ></iframe>
+
+  <div class="instructions">
+    <h3>📋 Test Instructions:</h3>
+    <ul>
+      <li><strong>Chrome Desktop:</strong> Should see alerts in order: 3, 1, 2</li>
+      <li><strong>Safari Mobile:</strong> Should see alerts in order: 1, 2, 3</li>
+      <li><strong>Expected:</strong> Audio should play on BOTH browsers</li>
+    </ul>
+    <p><strong>If alerts stop appearing or audio fails:</strong> Check browser console for errors (especially mic permissions)</p>
+  </div>
+
+  <script>
+    // Optional: Listen for messages from iframe (for debugging)
+    window.addEventListener('message', (event) => {
+      console.log('[PARENT] Message from iframe:', event.data);
+    });
+  </script>
+</body>
+</html>
