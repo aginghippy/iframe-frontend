@@ -9,6 +9,7 @@ var ai_avatar = function() {
   let audioUnlocked = false;
   let audioContext;
   let assistantAudioEl = null;
+  let micTrack = null; // to mute and unmute mic
 
   const Config = {
     //WS_URL: "wss://ai-avatar-dev.visuel.ly/ws",
@@ -76,6 +77,7 @@ var ai_avatar = function() {
           switch (msg.type) {
             case "assistant_text":
               ai_avatar.user_xface.renderLMMResponse(msg.content);
+              console.log("[WS] assistant text role:", msg.meta.role);
               break;
             case "livekit_token":
               ai_avatar.livekit_xface.connect(msg.token);
@@ -144,8 +146,8 @@ var ai_avatar = function() {
           // Connect to room
           await State.room.connect(Config.LIVEKIT_URL, token);
 
-          // Publish mic
-          const micTrack = await LivekitClient.createLocalAudioTrack();
+          // Publish mic - will
+          micTrack = await LivekitClient.createLocalAudioTrack();
           await State.room.localParticipant.publishTrack(micTrack);
           alert("[DEBUG-3] Mic track created");
           console.log("[DEBUG-3] Mic track created");
