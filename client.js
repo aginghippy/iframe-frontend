@@ -218,7 +218,9 @@ var ai_avatar = function() {
           State.mode = "text";
           ai_avatar.ws.send({
             type: "human_text_message",
-            content: text
+            content: text,
+            company_id: 'OROixHy35AFeMm',
+            campaign_id: 'dhceIcIfhQQOpz'
           });
           console.log("[TURN] text sent");
         } catch(e) { console.error("TurnManager.sendTextTurn error:", e.message + ' ' + e.stack); }
@@ -251,9 +253,15 @@ var ai_avatar = function() {
 
         } catch(e) { console.error("user_xface.init error:", e.message + ' ' + e.stack); }
       },
+      setMicState(state) {
+        const btn = document.getElementById("startMicBtn");
+        if (!btn) return;
+        btn.classList.remove("idle", "activating", "listening");
+        btn.classList.add(state);
+      },
       
-      async aiwidgetact() {
-       
+    /*  async aiwidgetact() {
+                this.setMicState("activating");
                 console.log("[user_xface] Start Mic clicked");
 
                 if (!audioContext) {
@@ -278,15 +286,14 @@ var ai_avatar = function() {
 
                 if (!State.voiceStarted) {
                   console.log("[user_xface] start_voice sent (first time)");
-                  ai_avatar.ws.send({ type: "start_voice" });
+                  ai_avatar.ws.send({ type: "start_voice",company_id: 'OROixHy35AFeMm', campaign_id: 'dhceIcIfhQQOpz' });
                   State.voiceStarted = true;
                   State.mode = "voice";
                 } else {
                   console.log("[user_xface] start_voice ignored (already active)");
                 }
-                // backend does not use or need this
-                //ai_avatar.TurnManager.startVoiceTurn();
-          },
+                
+      },*/
 
       renderLMMResponse(text) {
         try {

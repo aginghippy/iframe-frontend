@@ -40,6 +40,45 @@
       font-size: 12px;
       font-weight: bold;
     }
+    .mic-btn {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  background: #e0e0e0;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+/* idle */
+.mic-btn.idle {
+  background: #e0e0e0;
+}
+
+/* activating (permission / unlock phase) */
+.mic-btn.activating {
+  background: #ff9800;
+  animation: mic-pulse 1s infinite;
+}
+
+/* live / listening */
+.mic-btn.listening {
+  background: #4caf50;
+  animation: mic-glow 1.5s infinite;
+}
+
+@keyframes mic-pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes mic-glow {
+  0% { box-shadow: 0 0 0 0 rgba(76,175,80,0.7); }
+  70% { box-shadow: 0 0 0 20px rgba(76,175,80,0); }
+  100% { box-shadow: 0 0 0 0 rgba(76,175,80,0); }
+}
   </style>
 </head>
 <body>
@@ -51,7 +90,8 @@
   <textarea id="textInput" placeholder="Type a question…"></textarea>
   <div>
     <button id="sendTextBtn">Send Text</button>
-    <button id="startMicBtn">Start Mic</button>
+    <button id="startMicBtn" class="mic-btn idle">🎤</button>
+    <!--<button id="startMicBtn">Start Mic</button>-->
   </div>
   <div id="assistantText"></div>
   
